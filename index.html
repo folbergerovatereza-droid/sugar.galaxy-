@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sugar Galaxy | Cukrový vesmír</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a0b2e; 
+            color: #ffffff;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        #star-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(to bottom, #2d0b2e, #1a0b2e);
+        }
+
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .pink-gradient-text {
+            background: linear-gradient(90deg, #ff7eb3, #ff758c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-orange {
+            background-color: #ff8c42;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 140, 66, 0.3);
+        }
+
+        .btn-orange:hover {
+            background-color: #ffa46a;
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 140, 66, 0.5);
+        }
+
+        .product-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 30px rgba(255, 126, 179, 0.4);
+            border-color: #ff7eb3;
+        }
+
+        .product-image {
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1) rotate(5deg);
+            filter: drop-shadow(0 0 10px #ff7eb3);
+        }
+
+        section {
+            padding: 100px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: flex;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+        
+        .logo-text:hover {
+            opacity: 0.8;
+        }
+
+        .benefit-icon {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="star-canvas"></canvas>
+
+    <!-- Header / Navigace -->
+    <header class="fixed top-0 w-full z-50 glass-morphism py-4 px-6 lg:px-12 flex justify-between items-center">
+        <div class="logo-text" onclick="showSection('home')">
+            SUGAR <span class="text-pink-400">GALAXY</span>
+        </div>
+        
+        <nav class="hidden md:flex gap-8 items-center text-sm font-medium uppercase tracking-widest">
+            <a href="javascript:void(0)" onclick="showSection('home')" class="hover:text-pink-400 transition">Úvod</a>
+            <a href="javascript:void(0)" onclick="showSection('products')" class="hover:text-pink-400 transition">Produkty</a>
+            <a href="javascript:void(0)" onclick="showSection('about')" class="hover:text-pink-400 transition">O nás</a>
+            <a href="javascript:void(0)" onclick="showSection('b2b')" class="hover:text-pink-400 transition text-pink-300">Pro partnery</a>
+            <a href="javascript:void(0)" onclick="showSection('contact')" class="hover:text-pink-400 transition">Kontakt</a>
+        </nav>
+
+        <button onclick="showSection('products')" class="btn-orange px-6 py-2 rounded-full font-bold uppercase text-xs">E-shop</button>
+    </header>
+
+    <!-- 1. Úvodní sekce -->
+    <section id="home" class="page-section active items-center text-center">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-5xl md:text-8xl font-extrabold mb-6 leading-tight">
+                Cukrový vesmír – <br>
+                <span class="pink-gradient-text">Sladkosti z jiné galaxie!</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                Objevte chutě, které vás vystřelí ke hvězdám. Přírodní suroviny, inovativní receptury a nekonečná zábava v každém soustu.
+            </p>
+            <div class="flex gap-4 justify-center">
+                <button onclick="showSection('products')" class="btn-orange px-10 py-4 rounded-full text-lg font-bold">Prozkoumat nabídku</button>
+                <button onclick="showSection('about')" class="bg-white/10 hover:bg-white/20 border border-white/20 px-10 py-4 rounded-full text-lg font-bold transition">Naše cesta</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Produkty -->
+    <section id="products" class="page-section items-center">
+        <h2 class="text-4xl font-bold mb-12 text-center uppercase tracking-widest text-white">Galaktická <span class="text-pink-400">nabídka</span></h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto w-full">
+            
+            <div class="product-card glass-morphism p-8 rounded-3xl text-center border border-white/10 relative overflow-hidden">
+                <div class="text-6xl mb-6 product-image">🌌</div>
+                <h3 class="text-2xl font-bold mb-2">Galaktické želé kostky</h3>
+                <p class="text-gray-400 text-sm mb-6">„Výbuch ovocné chuti s šumivým efektem, který přetrvá věčnost.“</p>
+                <div class="mt-auto flex items-center justify-between">
+                    <span class="text-2xl font-bold text-pink-400">45 Kč</span>
+                    <button onclick="showDetail('Galaktické želé kostky')" class="btn-orange px-4 py-2 rounded-xl text-sm font-bold">Detail</button>
+                </div>
+            </div>
+
+            <div class="product-card glass-morphism p-8 rounded-3xl text-center border border-white/10 relative overflow-hidden">
+                <div class="text-6xl mb-6 product-image">🪐</div>
+                <h3 class="text-2xl font-bold mb-2">Křupavé mléčné planety</h3>
+                <p class="text-gray-400 text-sm mb-6">„Čokoládové dobrodružství s karamelovým jádrem a špetkou soli.“</p>
+                <div class="mt-auto flex items-center justify-between">
+                    <span class="text-2xl font-bold text-pink-400">59 Kč</span>
+                    <button onclick="showDetail('Křupavé mléčné planety')" class="btn-orange px-4 py-2 rounded-xl text-sm font-bold">Detail</button>
+                </div>
+            </div>
+
+            <div class="product-card glass-morphism p-8 rounded-3xl text-center border border-white/10 relative overflow-hidden">
+                <div class="text-6xl mb-6 product-image">☄️</div>
+                <h3 class="text-2xl font-bold mb-2">Lízanky Meteority</h3>
+                <p class="text-gray-400 text-sm mb-6">„Energie pro každý den obalená v ovocném šílenství a praskajícím prášku.“</p>
+                <div class="mt-auto flex items-center justify-between">
+                    <span class="text-2xl font-bold text-pink-400">32 Kč</span>
+                    <button onclick="showDetail('Lízanky Meteority')" class="btn-orange px-4 py-2 rounded-xl text-sm font-bold">Detail</button>
+                </div>
+            </div>
+            
+            <div class="product-card glass-morphism p-8 rounded-3xl text-center border border-white/10 relative overflow-hidden">
+                <div class="text-6xl mb-6 product-image">☁️</div>
+                <h3 class="text-2xl font-bold mb-2">Mlhovinová vata</h3>
+                <p class="text-gray-400 text-sm mb-6">„Nadýchaná oblaka s příchutí borůvkového snu.“</p>
+                <div class="mt-auto flex items-center justify-between">
+                    <span class="text-2xl font-bold text-pink-400">39 Kč</span>
+                    <button onclick="showDetail('Mlhovinová vata')" class="btn-orange px-4 py-2 rounded-xl text-sm font-bold">Detail</button>
+                </div>
+            </div>
+
+            <div class="product-card glass-morphism p-8 rounded-3xl text-center border border-white/10 relative overflow-hidden">
+                <div class="text-6xl mb-6 product-image">✨</div>
+                <h3 class="text-2xl font-bold mb-2">Kometární prach</h3>
+                <p class="text-gray-400 text-sm mb-6">„Kyselý prášek s neonovým efektem.“</p>
+                <div class="mt-auto flex items-center justify-between">
+                    <span class="text-2xl font-bold text-pink-400">25 Kč</span>
+                    <button onclick="showDetail('Kometární prach')" class="btn-orange px-4 py-2 rounded-xl text-sm font-bold">Detail</button>
+                </div>
+            </div>
+
+            <div class="product-card glass-morphism p-8 rounded-3xl text-center border border-white/10 relative overflow-hidden">
+                <div class="text-6xl mb-6 product-image">🕳️</div>
+                <h3 class="text-2xl font-bold mb-2">Kyselé černé díry</h3>
+                <p class="text-gray-400 text-sm mb-6">„Extrémně kyselé kroužky s lékořicovým středem.“</p>
+                <div class="mt-auto flex items-center justify-between">
+                    <span class="text-2xl font-bold text-pink-400">48 Kč</span>
+                    <button onclick="showDetail('Kyselé černé díry')" class="btn-orange px-4 py-2 rounded-xl text-sm font-bold">Detail</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. O nás -->
+    <section id="about" class="page-section items-center">
+        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div class="glass-morphism p-10 rounded-3xl border-l-4 border-pink-500">
+                <h2 class="text-4xl font-extrabold mb-6">Sladce, ale <span class="text-pink-400">zodpovědně</span></h2>
+                <p class="text-gray-300 mb-6 leading-relaxed">
+                    Věříme, že sladkosti mohou být radostí pro vás i pro planetu. Naše výroba se řídí nejpřísnějšími ekologickými standardy a každá ingredience má svůj původ v poctivém zemědělství.
+                </p>
+            </div>
+            <div class="text-[120px] text-center filter drop-shadow-lg">🌍✨</div>
+        </div>
+    </section>
+
+    <!-- 4. Sekce B2B -->
+    <section id="b2b" class="page-section items-center">
+        <div class="max-w-6xl mx-auto w-full">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-widest uppercase">Partnerství v <span class="text-pink-400">GALAXY</span></h2>
+                <p class="text-gray-300 max-w-2xl mx-auto">Staňte se součástí naší sítě a přineste svým zákazníkům sladkosti, které v běžných regálech nenajdou.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <div class="glass-morphism p-8 rounded-3xl border border-white/10 hover:border-pink-500/50 transition">
+                    <div class="text-4xl mb-4 benefit-icon">🚀</div>
+                    <h3 class="text-xl font-bold mb-3">Vysoké marže</h3>
+                    <p class="text-gray-400 text-sm">Nabízíme agresivní cenovou politiku s průměrnou marží 35–45 % pro naše partnery.</p>
+                </div>
+                <div class="glass-morphism p-8 rounded-3xl border border-white/10 hover:border-pink-500/50 transition">
+                    <div class="text-4xl mb-4 benefit-icon">🛰️</div>
+                    <h3 class="text-xl font-bold mb-3">Marketingová podpora</h3>
+                    <p class="text-gray-400 text-sm">POS materiály, stojany a digitální podklady pro vaše sociální sítě dodáváme zdarma.</p>
+                </div>
+                <div class="glass-morphism p-8 rounded-3xl border border-white/10 hover:border-pink-500/50 transition">
+                    <div class="text-4xl mb-4 benefit-icon">🌠</div>
+                    <h3 class="text-xl font-bold mb-3">Exkluzivita</h3>
+                    <p class="text-gray-400 text-sm">Možnost získat územní exkluzivitu pro vaši prodejnu nebo region.</p>
+                </div>
+            </div>
+
+            <div class="glass-morphism p-8 md:p-12 rounded-[40px] border border-white/10">
+                <h3 class="text-2xl font-bold mb-8 text-center uppercase tracking-widest">Dokumenty ke <span class="text-pink-400">stažení</span></h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <a href="#" class="flex items-center gap-3 bg-white/5 hover:bg-white/10 p-4 rounded-2xl transition border border-white/5">
+                        <span class="text-2xl">📄</span>
+                        <div class="text-left">
+                            <p class="text-xs text-gray-500 font-bold uppercase">PDF (2.4MB)</p>
+                            <p class="text-sm font-semibold">VO Ceník 2026</p>
+                        </div>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 bg-white/5 hover:bg-white/10 p-4 rounded-2xl transition border border-white/5">
+                        <span class="text-2xl">📔</span>
+                        <div class="text-left">
+                            <p class="text-xs text-gray-500 font-bold uppercase">PDF (8.1MB)</p>
+                            <p class="text-sm font-semibold">Produktový Katalog</p>
+                        </div>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 bg-white/5 hover:bg-white/10 p-4 rounded-2xl transition border border-white/5">
+                        <span class="text-2xl">📜</span>
+                        <div class="text-left">
+                            <p class="text-xs text-gray-500 font-bold uppercase">DOC (1.2MB)</p>
+                            <p class="text-sm font-semibold">Vzorová smlouva</p>
+                        </div>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 bg-white/5 hover:bg-white/10 p-4 rounded-2xl transition border border-white/5">
+                        <span class="text-2xl">🖼️</span>
+                        <div class="text-left">
+                            <p class="text-xs text-gray-500 font-bold uppercase">ZIP (45MB)</p>
+                            <p class="text-sm font-semibold">Brand Asset Pack</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="mt-12 text-center">
+                    <p class="mb-6 text-gray-400">Máte zájem o individuální nabídku?</p>
+                    <button onclick="showSection('contact')" class="btn-orange px-12 py-4 rounded-full font-bold uppercase tracking-widest text-sm">Kontaktovat obchodní oddělení</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="glass-morphism mt-auto py-20 px-6 text-center">
+        <h3 class="text-2xl font-bold mb-4 uppercase tracking-widest">Spojte se s <span class="text-pink-400">námi</span></h3>
+        <p class="text-gray-300 mb-2">Jsme tu pro vás od pondělí do pátku 8:00 - 18:00</p>
+        <p class="text-xl font-bold text-white mb-8">info@sugargalaxy.cz | +420 123 456 789</p>
+        <div class="flex justify-center gap-6 mb-12">
+            <span class="cursor-pointer hover:text-pink-400 transition">Instagram</span>
+            <span class="cursor-pointer hover:text-pink-400 transition">Facebook</span>
+            <span class="cursor-pointer hover:text-pink-400 transition">LinkedIn</span>
+        </div>
+        <p class="text-xs text-gray-500">© 2026 Cukrový vesmír s.r.o. | Navrženo pro milovníky galaktických chutí</p>
+    </footer>
+
+    <!-- Modální okno pro detaily -->
+    <div id="modal" class="fixed inset-0 z-[100] bg-black/80 flex items-center justify-center hidden p-4">
+        <div class="glass-morphism p-10 rounded-3xl max-w-lg w-full relative border border-pink-500/30">
+            <button onclick="closeModal()" class="absolute top-4 right-6 text-3xl text-gray-400 hover:text-white">&times;</button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('star-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initStars();
+        }
+
+        class Star {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2;
+                this.speed = Math.random() * 0.5 + 0.1;
+                this.opacity = Math.random();
+            }
+            draw() {
+                ctx.fillStyle = `rgba(255, 126, 179, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            update() {
+                this.y += this.speed;
+                if (this.y > canvas.height) this.y = 0;
+            }
+        }
+
+        function initStars() {
+            stars = [];
+            for (let i = 0; i < 200; i++) stars.push(new Star());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            stars.forEach(star => { star.update(); star.draw(); });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        animate();
+
+        function showSection(id) {
+            const section = document.getElementById(id);
+            if (!section) return;
+
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            section.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showDetail(name) {
+            document.getElementById('modal-content').innerHTML = `
+                <h3 class="text-3xl font-bold mb-4 pink-gradient-text">${name}</h3>
+                <p class="text-gray-300 leading-relaxed mb-6">
+                    Tento produkt je výsledkem naší dlouholeté práce s vesmírnými chutěmi. 
+                    Obsahuje pouze přírodní barviva a ingredience té nejvyšší kvality.
+                </p>
+                <div class="flex justify-between items-center">
+                    <span class="text-xl font-bold">Dostupnost: Skladem</span>
+                    <button class="btn-orange px-6 py-2 rounded-full font-bold">Přidat do košíku</button>
+                </div>
+            `;
+            document.getElementById('modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('modal')) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
